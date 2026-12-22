@@ -63,11 +63,15 @@ Get-Content .\tests\engine_soak.py -Raw | docker compose exec -T relay python3 -
 
 Run a candidate image with a separate, temporary state directory when testing startup. Never run two containers simultaneously with copies of the same Hamachi identity.
 
-For private vulnerability reporting and the intended security boundaries, see the
-[security policy](SECURITY.md).
+## Contributing
+
+See the [contribution guidelines](CONTRIBUTING.md) for development and validation
+instructions, and follow the [Code of Conduct](CODE_OF_CONDUCT.md). Use the issue
+forms for bugs, feature requests, or connection help. For private vulnerability
+reporting and the intended security boundaries, see the [security policy](SECURITY.md).
 
 ## License
 
-The wrapper code, scripts, tests, build configuration, and documentation in this repository are licensed under the [MIT License](LICENSE).
+Except where otherwise noted, the wrapper code, scripts, tests, build configuration, and documentation in this repository are licensed under the [MIT License](LICENSE). The adapted Contributor Covenant [Code of Conduct](CODE_OF_CONDUCT.md) retains its CC BY 4.0 license and attribution.
 
 [LogMeIn Hamachi](https://vpn.net/linux) remains proprietary third-party software and is not covered by this repository's MIT license. No Hamachi binaries are committed here; the Docker build downloads the client from the vendor. Hamachi and other third-party dependencies retain their respective licenses and terms.

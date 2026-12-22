@@ -1,0 +1,33 @@
+name: Setup or connection help
+description: Ask about setup or connectivity without sharing private network data.
+title: "[Help]: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a public support request. Check the README's loopback setting and known instability notes first.
+        Never paste network passwords, real IDs or addresses, account details, complete .env files, or Hamachi state. Suspected vulnerabilities belong in [private reporting](https://github.com/AtomicGaryBusey/docker-css-hamachi-relay/security/advisories/new).
+  - type: textarea
+    id: question
+    attributes:
+      label: What are you trying to do, and where are you stuck?
+      description: Include the affected commit, Windows architecture, Docker Desktop version, and any relevant redacted error message.
+    validations:
+      required: true
+  - type: textarea
+    id: attempts
+    attributes:
+      label: What have you tried?
+      description: Describe the steps and results using placeholder network details.
+    validations:
+      required: true
+  - type: checkboxes
+    id: agreement
+    attributes:
+      label: Before submitting
+      options:
+        - label: I read the README, checked existing issues, and removed credentials and private network details.
+          required: true
+        - label: I agree to follow the [Code of Conduct](https://github.com/AtomicGaryBusey/docker-css-hamachi-relay/blob/main/CODE_OF_CONDUCT.md).
+          required: true

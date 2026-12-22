@@ -1,0 +1,37 @@
+name: Feature request
+description: Propose a focused improvement to the wrapper or documentation.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep private network details out of this public request. Read the [contribution guidelines](https://github.com/AtomicGaryBusey/docker-css-hamachi-relay/blob/main/CONTRIBUTING.md) and use private reporting for security vulnerabilities.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: Describe the concrete situation this would improve.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Explain the result you want and any effect on localhost binding, isolation, or credentials.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Include existing settings or approaches you considered, if any.
+  - type: checkboxes
+    id: agreement
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked existing issues and removed credentials and private network details.
+          required: true
+        - label: I agree to follow the [Code of Conduct](https://github.com/AtomicGaryBusey/docker-css-hamachi-relay/blob/main/CODE_OF_CONDUCT.md).
+          required: true

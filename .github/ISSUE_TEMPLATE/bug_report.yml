@@ -1,0 +1,67 @@
+name: Bug report
+description: Report a reproducible wrapper, relay, or runtime failure.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a public issue. For suspected vulnerabilities, use [private reporting](https://github.com/AtomicGaryBusey/docker-css-hamachi-relay/security/advisories/new).
+        Do not post passwords, network IDs, real addresses, account details, private keys, complete .env files, or Hamachi state volumes.
+  - type: checkboxes
+    id: before-reporting
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked the README and existing issues for this problem.
+          required: true
+        - label: This is a non-security report and I removed credentials and private network details.
+          required: true
+        - label: I agree to follow the [Code of Conduct](https://github.com/AtomicGaryBusey/docker-css-hamachi-relay/blob/main/CODE_OF_CONDUCT.md).
+          required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Affected commit
+      description: Run git rev-parse HEAD in the project folder.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include Windows version, CPU architecture, and Docker Desktop version. Note any changes to the supplied container configuration.
+    validations:
+      required: true
+  - type: dropdown
+    id: phase
+    attributes:
+      label: When does it happen?
+      options:
+        - Building or starting the container
+        - Joining a Hamachi network
+        - Connecting to the game server
+        - During gameplay
+        - Another situation
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+      description: Explain what failed and what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Give minimal steps using placeholder network details. For crashes, include elapsed runtime and whether the container restarted.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted diagnostic output
+      description: Optional relevant excerpts only. Remove credentials, names, IDs, and real addresses before submitting.
+      render: text
