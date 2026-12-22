@@ -63,6 +63,9 @@ Get-Content .\tests\engine_soak.py -Raw | docker compose exec -T relay python3 -
 
 Run a candidate image with a separate, temporary state directory when testing startup. Never run two containers simultaneously with copies of the same Hamachi identity.
 
+For private vulnerability reporting and the intended security boundaries, see the
+[security policy](SECURITY.md).
+
 ## License
 
 The wrapper code, scripts, tests, build configuration, and documentation in this repository are licensed under the [MIT License](LICENSE).
