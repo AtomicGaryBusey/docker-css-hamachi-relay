@@ -1,0 +1,12 @@
+version: 2
+updates:
+  # Updates the pinned base image in Dockerfile. The vendor download and apt
+  # packages are not managed by this job and still need manual review.
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 3
