@@ -4,7 +4,7 @@ The Windows game connects to `127.0.0.1:27016` by default. Docker publishes only
 
 This image targets ARM64 Windows with Docker Desktop's Linux containers. Python, socat, and the system tools run natively on ARM64. Hamachi uses the vendor's 32-bit ARM HF client through Docker Desktop's existing ARM32 binfmt emulator, with Debian's ARM HF runtime libraries. The package is Hamachi 2.1.0.203, from [the vendor's Linux downloads](https://vpn.net/linux), with SHA-256 `ee7789f14ce012483ba24cffd8bdd341985abc925f49a114866ecb50bb59e83b`. The vendor labels its ARM client beta. Docker must support executing ARM32 Linux binaries; no Windows Hamachi driver is installed.
 
-The relay is experimental. Both the x64 and ARM HF Hamachi clients have unexpectedly aborted during longer runs under Docker Desktop's emulation. The current ARM64 image reduces emulation overhead, but has not resolved Hamachi's instability. Short status and UDP tests pass; a Hamachi abort triggers a container restart and drops active game connections. The internal cause of the proprietary client's abort remains unknown.
+The relay is experimental. Local reproductions captured invalid accesses to freed memory inside the proprietary Hamachi client, followed by allocator corruption and crashes. Both x64 and ARM HF were affected; changing architecture alone did not resolve this. The image now loads Debian's ARM HF jemalloc library only into the Hamachi engine as a compatibility workaround. Python, socat and the CLI helpers keep their normal allocator. This does not repair the vendor's memory lifetime bug or guarantee future stability. A Hamachi crash still restarts the container and drops active game connections. See the [investigation and validation record](docs/stability.md).
 
 Requires Docker Desktop on ARM64 with Linux containers and ARM32 execution support, PowerShell 7.2 or later for the password helper, and Python 3 for the optional probe. The Docker build downloads the vendor package and verifies its pinned SHA-256; no vendor binary or credential is stored in Git.
 
@@ -62,6 +62,12 @@ Get-Content .\tests\engine_soak.py -Raw | docker compose exec -T relay python3 -
 ```
 
 Run a candidate image with a separate, temporary state directory when testing startup. Never run two containers simultaneously with copies of the same Hamachi identity.
+
+The status-request soak above does not establish tunnel or gameplay stability.
+For sustained traffic validation, `tests/udp_soak.py` checks two independent
+client flows, exact binary payloads, delivery and upstream ports through an owned
+echo peer. The [stability notes](docs/stability.md) describe that procedure and
+the distinction between deliberate reconnect stress and uninterrupted delivery.
 
 ## Contributing
 

@@ -82,6 +82,13 @@ simultaneously. Record the duration and any crashes; a successful short test is
 not proof that the vendor abort is fixed. Only perform live gameplay testing with
 the participants' permission.
 
+Use the [sustained UDP procedure](docs/stability.md) with an owned echo peer for
+tunnel changes. Record daemon identity/start time, restarts, memory use, packet
+delivery, payload integrity and each client's longest reply gap. Reconnect stress
+deliberately loses packets; it needs a separate uninterrupted phase with a stated
+delivery threshold. Test any claimed TCP fallback separately and state its load.
+Keep raw crash evidence and all Hamachi state outside Git and the build context.
+
 ## Pull requests and dependencies
 
 Use the pull request template to explain the problem, resulting behavior, checks

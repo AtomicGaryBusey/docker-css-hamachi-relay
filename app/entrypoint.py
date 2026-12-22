@@ -22,7 +22,12 @@ def main():
     # destination range if the VPN disappears, rather than using eth0's gateway.
     subprocess.run(['ip', 'route', 'replace', 'blackhole', '25.0.0.0/8',
                     'metric', '32760'], check=True)
-    launcher = subprocess.Popen(['/opt/logmein-hamachi/bin/hamachid'])
+    # Compatibility workaround for the vendor's writes through freed objects.
+    # Scope the alternative allocator to this child; see docs/stability.md.
+    engine_env = os.environ.copy()
+    engine_env['LD_PRELOAD'] = '/usr/lib/arm-linux-gnueabihf/libjemalloc.so.2'
+    engine_env['MALLOC_CONF'] = 'abort_conf:true'
+    launcher = subprocess.Popen(['/opt/logmein-hamachi/bin/hamachid'], env=engine_env)
     engine_pid = None
     relay = None
     try:

@@ -77,9 +77,13 @@ processes with equivalent access are trusted; the wrapper does not protect
 credentials from them. The vendor join CLI receives the password briefly as a
 process argument inside the container.
 
-Both tested Hamachi client architectures have unexpectedly aborted during longer
-runs under emulation. The resulting container restart drops active game sessions;
-the cause remains unresolved. Ordinary connection failures can be discussed in
-public issues, but report crashes privately when untrusted input or another
-security impact may be involved. Known instability does not exclude a new
-security-impacting crash from review.
+Local tests captured memory lifetime errors inside both tested Hamachi client
+architectures, including accesses after free and allocator corruption. The
+engine uses a scoped jemalloc compatibility workaround; it does not repair the
+vendor's memory safety defect. Container isolation does not make the proprietary
+client memory-safe. A subsequent crash and container restart can still drop
+active game sessions. See the [stability record](docs/stability.md) for validation
+and its limits. Ordinary connection failures can be discussed in public issues,
+but report crashes privately when untrusted input or another security impact may
+be involved. Known instability does not exclude a new security-impacting crash
+from review. Keep core dumps, state and detailed traces private.

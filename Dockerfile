@@ -1,10 +1,10 @@
 FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
 
 # Keep the supervisor and UDP relay native ARM64. Only the vendor ARM HF
-# executable uses Docker Desktop's existing ARM32 binfmt emulator. The x64
-# vendor executable crashes in this machine's emulated runtime.
+# executable uses Docker Desktop's existing ARM32 binfmt emulator. The
+# compatibility allocator is loaded only by the vendor engine process.
 RUN dpkg --add-architecture armhf && apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates iproute2 python3 socat libstdc++6:armhf \
+    && apt-get install -y --no-install-recommends ca-certificates iproute2 python3 socat libstdc++6:armhf libjemalloc2:armhf \
     && rm -rf /var/lib/apt/lists/*
 
 ADD --checksum=sha256:ee7789f14ce012483ba24cffd8bdd341985abc925f49a114866ecb50bb59e83b \
