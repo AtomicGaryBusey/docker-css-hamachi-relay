@@ -1,0 +1,49 @@
+name: css-hamachi-relay
+services:
+  relay:
+    build: .
+    image: css-hamachi-relay:local
+    platform: linux/arm64
+    hostname: css-local-relay
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${LOCAL_PORT:-27016}:${LOCAL_PORT:-27016}/udp"
+    environment:
+      TARGET_HOST: "${TARGET_HOST:?Set TARGET_HOST in .env}"
+      TARGET_PORT: "${TARGET_PORT:-27016}"
+      LOCAL_PORT: "${LOCAL_PORT:-27016}"
+      HAMACHI_NETWORK_ID: "${HAMACHI_NETWORK_ID:?Set HAMACHI_NETWORK_ID in .env}"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    # Keep Docker's standard capabilities: the vendor client requires its
+    # normal lock-file and raw-socket access. NET_ADMIN stays in this namespace.
+    cap_add:
+      - NET_ADMIN
+    security_opt:
+      - no-new-privileges:true
+    sysctls:
+      net.ipv4.ip_forward: "0"
+      net.ipv6.conf.all.forwarding: "0"
+    read_only: true
+    tmpfs:
+      - /run:rw,noexec,nosuid,size=16m
+      - /tmp:rw,noexec,nosuid,size=16m
+    volumes:
+      - hamachi-state:/var/lib/logmein-hamachi
+    mem_limit: 256m
+    pids_limit: 64
+    healthcheck:
+      test: ["CMD", "python3", "/app/healthcheck.py"]
+      interval: 15s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+
+volumes:
+  hamachi-state:

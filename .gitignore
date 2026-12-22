@@ -1,0 +1,12 @@
+join-result.json
+.env
+.env.*
+!.env.example
+vendor/
+__pycache__/
+*.pyc
+*.log
+*.pcap
+*.key
+*.pem
+hamachi-state/
